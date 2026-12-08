@@ -92,7 +92,14 @@ EOF
     cp "$BATS_TEST_DIRNAME/../$asset" "$package/"
   done
   cp "$BATS_TEST_DIRNAME/../LICENSE" "$package/"
-  run --separate-stderr bash "$package/scripts/package-release.sh" v0.3.0
+  version="v$(bash "$package/reality-target-checker.sh" --version)"
+  run --separate-stderr bash "$package/scripts/package-release.sh" "${version}-rc.1"
+  [ "$status" -eq 2 ]
+  [ ! -e "$package/dist" ]
+  run --separate-stderr bash "$package/scripts/package-release.sh" v0.0.0
+  [ "$status" -eq 2 ]
+  [ ! -e "$package/dist" ]
+  run --separate-stderr bash "$package/scripts/package-release.sh" "$version"
   [ "$status" -eq 0 ]
   assets=(reality-target-checker.sh reality-target-discover.py reality-target-sources.py reality-target-state.py reality-target-kernel.py LICENSE)
   for asset in "${assets[@]}"; do
@@ -112,4 +119,9 @@ EOF
   mkdir "$package/extracted"
   tar -xzf "$package/dist/reality-target-discovery.tar.gz" -C "$package/extracted"
   for asset in "${assets[@]}"; do cmp "$package/$asset" "$package/extracted/$asset"; done
+
+  cp "$package/dist/SHA256SUMS" "$package/original-sha256sums"
+  run --separate-stderr bash "$package/scripts/package-release.sh" "$version"
+  [ "$status" -eq 0 ]
+  cmp "$package/original-sha256sums" "$package/dist/SHA256SUMS"
 }
