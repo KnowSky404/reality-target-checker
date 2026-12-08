@@ -207,7 +207,7 @@ RTC_SHA256='<替换为已审阅的 v0.3.0 脚本的 64 位 SHA256>' \
 
 ## 开发与发布
 
-所有变更必须在独立 worktree 中开发；每次推送或创建、更新 PR 前，先验证并完成本地 `/review`、解决问题，且最终提交后须再次审查整个任务分支。推送分支并创建 PR 后，等待当前 HEAD 的 Codex 机器人 review 完成且问题已处理、所需 CI 与审批通过，再使用 Rebase and merge 合并；确认合并后清理任务远程/本地分支及 worktree。审查不可用或结果不明确时保留 PR 和分支并报告阻塞。完整约束与记录要求见 [AGENTS.md](AGENTS.md) 和 [PR 模板](.github/pull_request_template.md)。
+在独立 worktree 中开发，验证并独立审查完整的最终差异。合并前核对当前 HEAD 的审查证据、CI 和审批。完整约束及记录要求见 [AGENTS.md](AGENTS.md) 和 [PR 模板](.github/pull_request_template.md)。
 
 开发依赖：ShellCheck、shfmt、Bats ≥ 1.5、Python 3（标准库）、jq、GNU tar、gzip 和运行依赖。Ubuntu / Debian：
 

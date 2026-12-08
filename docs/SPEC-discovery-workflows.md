@@ -105,4 +105,4 @@ IPv6 在内部规范为与 Bash checker 一致的展开形式。TLS/HTTPS 使用
 
 可选真实集成测试通过 `RTC_XRAY_BIN` 指定已校验内核，执行 `python3 -m unittest discover -s tests -p 'test_kernel_live.py' -v`。本轮另用官方固定 [Xray v26.10.29](https://github.com/XTLS/Xray-core/releases/tag/v26.10.29) 完成 loopback REALITY/VLESS 认证和 HTTPS 正例、错误 VLESS 身份负例。测试夹具将固定目标端口适配为临时非特权端口，并仅对本地夹具地址设置内核私网规则例外；生产模块仍固定候选 443，不修改该保护策略。这个结果不代表已验证任意公网候选或其他内核版本。
 
-运行 `bash scripts/check.sh` 及 `bash scripts/package-release.sh "v$(bash reality-target-checker.sh --version)"`。更新发布资产与文档，让所有可选模块随固定版本校验分发；最终 HEAD 全分支 review、当前 HEAD 的机器人 review 与 CI 通过后 Rebase and merge，并核实清理。
+运行 `bash scripts/check.sh` 及 `bash scripts/package-release.sh "v$(bash reality-target-checker.sh --version)"`。更新发布资产与文档，让所有可选模块随固定版本校验分发；按 [仓库审查与合并流程](../AGENTS.md) 核对最终 HEAD 的审查证据及 CI，再执行 Rebase and merge 并核实清理。
